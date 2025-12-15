@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Catalogue</title>
+
+  <link rel="stylesheet" href="css/catalogue.css" />
+</head>
+
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+  <a href="index.html">Home</a>
+  <a href="event.html">Events</a>
+  <a href="catalogue.html">Catalogue</a>
+  <a href="ViewRooms.html">Reservation</a>
+  <div class="nav-buttons" id="nav-buttons">
+
+  </div>
+</div>
+
+  <div class="page-center">
+    <div class="catalogue-container">
+      <div class="catalogue-header">
+        <h2>📚 Library Catalogue</h2>
+        <p>Browse and explore all books in our collection</p>
+      </div>
+
+      <div class="filter-bar">
+        <input type="text" id="searchInput" placeholder="Search by title or author..." />
+        <select id="statusFilter">
+          <option value="all">All Books</option>
+          <option value="available">Available</option>
+          <option value="borrowed">Borrowed</option>
+        </select>
+        <button id="resetBtn">Reset</button>
+      </div>
+
+      <div id="bookGrid" class="book-grid"></div>
+    </div>
+  </div>
+
+   <!-- Modal Popup -->
+  <div id="bookModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeModal">&times;</span>
+      <h3 id="modalTitle"></h3>
+      <p><strong>Author:</strong> <span id="modalAuthor"></span></p>
+      <p><strong>Category:</strong> <span id="modalCategory"></span></p>
+      <p><strong>Publisher:</strong> <span id="modalPublisher"></span></p>
+      <p><strong>Year:</strong> <span id="modalYear"></span></p>
+      <p><strong>Description:</strong> <span id="modalDescription"></span></p>
+      <p><strong>Status:</strong> <span id="modalStatus"></span></p>
+      <button id="borrowBtn" class="btn-borrow">Borrow Book</button>
+    </div>
+  </div>
+
+   <div class="footer">
+   <p>Quartenary - Singapore Polytechnic</p>
+      <p>2025</p>
+  </div>
+  <script src="js/catalogue.js" defer></script>
+</body>
+</html>

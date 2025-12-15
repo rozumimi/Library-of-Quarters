@@ -1,0 +1,227 @@
+/* =========================
+   FONTS
+   ========================= */
+
+@font-face {
+  font-family: "Ginto";
+  src: url("../fonts/ABCGintoNord-Regular-Trial.otf") format("opentype");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Ginto";
+  src: url("../fonts/ABCGintoNord-Ultra-Trial.otf") format("opentype");
+  font-weight: 800;
+}
+
+@font-face {
+  font-family: "GGSans";
+  src: url("../fonts/gg sans Regular.ttf") format("truetype");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "GGSans";
+  src: url("../fonts/gg sans Semibold.ttf") format("truetype");
+  font-weight: 600;
+}
+
+/* =========================
+   GLOBAL BACKGROUND
+   ========================= */
+
+body {
+  margin: 0;
+  font-family: "GGSans", sans-serif;
+
+  background:
+    radial-gradient(circle at top, #5f5f5f 0%, #2b2b2b 35%, #121212 100%),
+    linear-gradient(180deg, #3b3b3b 0%, #0f0f0f 100%);
+
+  background-attachment: fixed;
+  background-size: 200% 200%;
+  animation: gradientShift 10s ease infinite;
+  color: white;
+  overflow-x: hidden;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("https://grainy-gradients.vercel.app/noise.svg");
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+/* =========================
+   NAVBAR
+   ========================= */
+
+.navbar {
+  position: fixed;       /* stick to top */
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(20, 20, 20, 0.7);
+  backdrop-filter: blur(14px);
+  padding: 18px 0px;
+  display: flex;
+  justify-content: flex-end; /* all links on the right */
+  align-items: center;       /* vertical centering */
+  gap: 15px;
+  z-index: 999;
+  
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-family: "GGSans";
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 4px;
+  transition: 0.2s;
+}
+
+.navbar a:hover {
+  background: rgba(255,255,255,0.1);
+  transform: translateY(-1px);
+}
+
+.login-btn {
+  background: #4CAF50;
+  font-weight: 600;
+}
+.login-btn:hover {
+  background: #3da46d;
+}
+
+/* =========================
+   LOGIN CARD
+   ========================= */
+
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 80px);
+  padding: 40px;
+}
+
+.login-card {
+  background: rgba(35, 35, 35, 0.8);
+  backdrop-filter: blur(16px);
+  padding: 40px;
+  border-radius: 18px;
+  width: 360px;
+  text-align: center;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.6);
+}
+
+.user-icon {
+  width: 80px;
+  margin-bottom: 15px;
+}
+
+h2 {
+  font-family: "Ginto";
+  font-size: 32px;
+  margin-bottom: 8px;
+  font-weight: 800;
+}
+
+.subtext {
+  font-size: 14px;
+  color: #d0d0d0;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  background: #202225;
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
+  color: white;
+  font-size: 15px;
+}
+
+input:focus {
+  outline: none;
+  border-color: #65d2c8;
+}
+
+.forgot {
+  display: block;
+  text-align: right;
+  margin-bottom: 18px;
+  font-size: 13px;
+  color: #65d2c8;
+}
+
+.btn-primary {
+  background: #43b581;
+  border: none;
+  padding: 10px;
+  width: 100%;
+  border-radius: 8px;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-primary:hover {
+  background: #3da46d;
+  transform: translateY(-2px);
+}
+
+.bottom-text {
+  margin-top: 15px;
+}
+
+.bottom-text a {
+  color: #65d2c8;
+  font-weight: 600;
+}
+
+.error-msg {
+  margin-top: 10px;
+  color: #ff7b72;
+  font-weight: 600;
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 550px) {
+  .login-card {
+    width: 90%;
+    padding: 30px;
+  }
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+
+.footer {
+  background: #65d2c8;
+  text-align: center;
+  padding: 30px 0;
+  color: black;
+  font-weight: bold;
+  letter-spacing: 1px;
+  font-family: "Ginto", sans-serif;
+  position: relative;
+  z-index: 2;
+}

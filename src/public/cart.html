@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservation Management</title>
+    <link href="css/event-and-cart.css" rel="stylesheet" />
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+  <a href="index.html">Home</a>
+  <a href="event.html">Events</a>
+  <a href="catalogue.html">Catalogue</a>
+  <a href="ViewRooms.html">Reservation</a>
+  <div class="nav-buttons" id="nav-buttons">
+
+  </div>
+</div>
+
+    <!-- Page Header -->
+    <div class="page-center">
+        <div class="catalogue-container">
+            <div class="catalogue-header">
+                <h2>📚 Your Reservations</h2>
+                <p>Manage your reserved books, events, and rooms easily</p>
+            </div>
+
+            <!-- Filter -->
+            <div class="filter-bar">
+                <label for="categoryFilter">Filter by category:</label>
+                <select id="categoryFilter">
+                    <option value="0">All</option>
+                    <option value="1">Books</option>
+                    <option value="2">Events</option>
+                    <option value="3">Rooms</option>
+                </select>
+            </div>
+
+            <!-- Reservations Table -->
+            <table class="reservations-table">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Extra Info</th>
+                        <th>Notes</th>
+                        <th>Update</th>
+                        <th>Remove</th>
+                    </tr>
+                </thead>
+                <tbody id="cart-items-tbody"></tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <script src="js/cart.js" type="text/javascript"></script>
+</body>
+</html>

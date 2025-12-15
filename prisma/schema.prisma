@@ -1,0 +1,115 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Book {
+  id               Int           @id @default(autoincrement())
+  title            String        @db.VarChar(255)
+  author           String        @db.VarChar(255)
+  available        Boolean       @default(true)
+  times_borrowed   Int?
+  synopsis         String?
+  isbn             String?       @unique(map: "book_isbn_key")
+  category         String?
+  cover            String?
+  publisher        String?
+  publication_year Int?
+  description      String?
+  created_at       DateTime      @default(now()) @db.Timestamp(6)
+  updated_at       DateTime      @default(now()) @db.Timestamp(6)
+  bookCategory     bookCategory? @relation(fields: [category], references: [name], map: "book_category_fkey")
+}
+
+model Cart {
+  id        Int       @id @default(autoincrement())
+  personId  Int       @unique
+  createdAt DateTime  @default(now())
+  Person    Person?    @relation(fields: [personId], references: [id])
+  CartItem  CartItem[]
+}
+
+
+model CartItem {
+  id         Int          @id @default(autoincrement())
+  cartId     Int
+  categoryId Int
+  itemId     Int
+  quantity   Int
+  notes      String       @default("")
+  cart       Cart         @relation(fields: [cartId], references: [id])
+  category   cartCategory @relation(fields: [categoryId], references: [id])
+}
+
+model Event {
+  id          Int        @id @default(autoincrement())
+  name        String     @db.VarChar(255)
+  description String?
+  date        DateTime
+  location    String?    @db.VarChar(100)
+  tagId       Int?
+  capacity    Int?       @default(100)
+  totalJoins  Int        @default(0)  
+
+  Tag         Tag?       @relation(fields: [tagId], references: [id], onUpdate: NoAction, map: "fk_event_tag")
+}
+
+model Person {
+  id          Int           @id @default(autoincrement())
+  email       String        @unique
+  name        String
+  avatar      String?
+  password    String?       @default("")
+  Reservation Reservation[]
+  Cart     Cart?
+}
+
+model Reservation {
+  id         Int      @id @unique(map: "reservation_pkey") @default(autoincrement())
+  date       DateTime @db.Timestamp(6)
+  start_time DateTime @db.Timestamp(6)
+  end_time   DateTime @db.Timestamp(6)
+  purpose    String?
+  status     String   @default("confirmed")
+  room_id    Int
+  user_id    Int
+  Room       Room     @relation(fields: [room_id], references: [id], map: "reservation_room_id_fkey")
+  Person     Person   @relation(fields: [user_id], references: [id], map: "reservation_user_id_fkey")
+}
+
+model Room {
+  id          Int           @id @default(autoincrement())
+  name        String?       @unique(map: "room_name_key")
+  capacity    Int?
+  location    String?
+  isAvailable Boolean?
+  description String?
+  Reservation Reservation[]
+}
+
+model Something {
+  id   Int    @id @default(autoincrement())
+  name String
+}
+
+model Tag {
+  id    Int     @id @default(autoincrement())
+  name  String  @unique @db.VarChar(255)
+  Event Event[]
+}
+
+model bookCategory {
+  id   Int    @id @default(autoincrement())
+  name String @unique
+  Book Book[]
+}
+
+model cartCategory {
+  id       Int        @id(map: "Category_pkey") @default(autoincrement())
+  name     String     @unique(map: "Category_name_key") @db.VarChar(50)
+  CartItem CartItem[]
+}

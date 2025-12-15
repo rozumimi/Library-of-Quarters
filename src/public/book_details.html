@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library App - Book Detail</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f6fa;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .book-detail-card {
+      max-width: 700px;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .book-cover {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .book-info h1 {
+      margin: 0 0 5px;
+      font-size: 24px;
+    }
+
+    .book-info h3 {
+      margin: 0 0 15px;
+      font-weight: normal;
+      color: #555;
+    }
+
+    .book-meta {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0;
+    }
+
+    .book-meta li {
+      margin-bottom: 5px;
+    }
+
+    .actions button {
+      padding: 8px 12px;
+      margin-right: 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    #borrowBtn {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    #reserveBtn {
+      background-color: #ff9800;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="book-detail-card" id="bookCard">
+    <!-- Book details will be loaded here -->
+  </div>
+
+   <div class="footer">
+   <p>Quartenary - Singapore Polytechnic</p>
+      <p>2025</p>
+  </div>
+
+  <script src="js/book_details.js"></script>
+</body>
+</html>

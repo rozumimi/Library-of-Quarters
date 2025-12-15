@@ -1,0 +1,80 @@
+/* Profile Page Styling */
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #EDF6F9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Navbar reuse (optional override) */
+.navbar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background-color: #83C5BE;
+  color: white;
+}
+
+
+
+/* Profile Section */
+.profile-section {
+  margin-top: 80px;
+  padding: 40px 30px;
+  background-color: #83C5BE;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  width: 90%;
+  max-width: 500px;
+  text-align: center;
+}
+
+.profile-section h2 {
+  margin-bottom: 30px;
+  color: #006D77;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+/* Profile Table */
+.profile-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.profile-table th,
+.profile-table td {
+  padding: 12px 15px;
+  text-align: left;
+}
+
+.profile-table th {
+  background-color: #006D77;
+  color: white;
+  font-weight: normal;
+  width: 35%;
+  border-radius: 6px 0 0 6px;
+}
+
+.profile-table td {
+  background-color: #EDF6F9;
+  border-radius: 0 6px 6px 0;
+  color: #333;
+}
+
+/* Optional: alternate row shading */
+.profile-table tr:not(:last-child) td {
+  margin-bottom: 10px;
+}
+
+/* Strong text styling */
+.profile-table td strong {
+  font-weight: bold;
+  font-size: 16px;
+  color: #006D77;
+}

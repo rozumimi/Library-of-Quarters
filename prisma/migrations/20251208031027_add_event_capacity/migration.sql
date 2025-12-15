@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE "Event" ADD COLUMN     "capacity" INTEGER DEFAULT 100,
+ADD COLUMN     "totalJoins" INTEGER NOT NULL DEFAULT 0;

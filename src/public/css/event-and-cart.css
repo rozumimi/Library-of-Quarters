@@ -1,0 +1,373 @@
+/* =========================
+   CUSTOM FONTS
+   ========================= */
+@font-face {
+  font-family: "Ginto";
+  src: url("../fonts/ABCGintoNord-Regular-Trial.otf") format("opentype");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Ginto";
+  src: url("../fonts/ABCGintoNord-Ultra-Trial.otf") format("opentype");
+  font-weight: 800;
+}
+@font-face {
+  font-family: "GGSans";
+  src: url("../fonts/gg sans Regular.ttf") format("truetype");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "GGSans";
+  src: url("../fonts/gg sans Medium.ttf") format("truetype");
+  font-weight: 500;
+}
+@font-face {
+  font-family: "GGSans";
+  src: url("../fonts/gg sans Semibold.ttf") format("truetype");
+  font-weight: 600;
+}
+@font-face {
+  font-family: "GGSans";
+  src: url("../fonts/gg sans Bold.ttf") format("truetype");
+  font-weight: 700;
+}
+
+/* =========================
+   BASE SETUP
+   ========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "GGSans", sans-serif;
+    background:
+        radial-gradient(circle at top, #5f5f5f 0%, #2b2b2b 35%, #121212 100%),
+        linear-gradient(180deg, #3b3b3b 0%, #0f0f0f 100%);
+    background-attachment: fixed;
+    background-size: 200% 200%;
+    animation: gradientShift 12s ease infinite;
+    color: white;
+    overflow-x: hidden;
+    min-height: 100vh;
+    padding-top: 60px; /* space for fixed navbar */
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 0%; }
+    50% { background-position: 100% 100%; }
+    100% { background-position: 0% 0%; }
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url("https://grainy-gradients.vercel.app/noise.svg");
+    opacity: 0.035;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* =========================
+   NAVBAR (ALL RIGHT)
+   ========================= */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #222;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 10px 20px;
+    gap: 20px;
+    z-index: 999;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-family: "GGSans", sans-serif;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: 0.2s;
+}
+
+.navbar a:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-1px);
+}
+
+.navbar .login-btn {
+    background: #4CAF50;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* =========================
+   HEADERS
+   ========================= */
+h1, h2, h3 {
+    font-family: "Ginto", sans-serif;
+    letter-spacing: 1px;
+}
+
+/* =========================
+   MAIN CONTAINER (GENERAL)
+   ========================= */
+.page-center {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 20px 0;
+    z-index: 2;
+}
+
+.catalogue-container {
+    width: 90%;
+    max-width: 1200px;
+    background: rgba(32, 34, 37, 0.65);
+    backdrop-filter: blur(14px);
+    border-radius: 16px;
+    padding: 40px;
+    margin-top: 20px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.5);
+    position: relative;
+    z-index: 2;
+}
+
+.catalogue-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.catalogue-header h2 {
+    font-size: 34px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #65d2c8, #4a90e2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.catalogue-header p {
+    color: #cfcfcf;
+    font-size: 15px;
+}
+
+/* =========================
+   FILTER BAR
+   ========================= */
+.filter-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 25px auto 35px;
+}
+
+.filter-bar label {
+    font-weight: 500;
+}
+
+.filter-bar select {
+    padding: 12px 18px;
+    border-radius: 8px;
+    background: #2f3136;
+    border: 1px solid #3a3c43;
+    color: white;
+    outline: none;
+    font-size: 15px;
+}
+
+.filter-bar select:focus {
+    border-color: #65d2c8;
+    box-shadow: 0 0 10px rgba(101, 210, 200, 0.4);
+}
+
+/* =========================
+   EVENT CARDS (UPDATED)
+   ========================= */
+#eventList, #recommendedEvents {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 20px;
+    justify-content: center; /* center cards on smaller screens */
+}
+
+/* Make card and list-group match dark theme */
+.card {
+    background-color: #1b1b1b; /* dark card background */
+    color: #fff;
+}
+
+.card ul.list-group {
+    background-color: transparent; /* remove white background */
+    border: none; /* remove default borders */
+}
+
+.card ul.list-group li {
+    background-color: transparent; /* remove white background */
+    border-bottom: 1px solid rgba(255,255,255,0.1); /* subtle divider */
+    color: #cfcfcf; /* match dark theme */
+}
+
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.5);
+}
+
+.card-title {
+    font-family: "Ginto", sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+
+.card .badge {
+    font-size: 0.75rem;
+    padding: 5px 10px;
+    border-radius: 12px;
+    background-color: #4caf50; /* green by default */
+    color: #fff;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.card-text {
+    font-size: 0.9rem;
+    color: #d1d1d1;
+    margin-bottom: 12px;
+    flex-grow: 1;
+}
+
+.card ul.list-group {
+    padding: 0;
+    margin: 0 0 12px 0;
+    list-style: none;
+}
+
+.card ul.list-group li {
+    padding: 5px 0;
+    font-size: 0.85rem;
+    color: #cfcfcf;
+    display: flex;
+    justify-content: space-between;
+}
+
+.card ul.list-group li strong {
+    color: #ffffff;
+}
+
+.card .join-btn {
+    background-color: #3ca374; /* primary join button */
+    color: #ffffff;
+    border: none;
+    padding: 10px 0;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    text-align: center;
+    margin-top: auto;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.card .join-btn:hover {
+    background-color: #2b7f55;
+    transform: translateY(-2px);
+}
+
+.card .join-btn:disabled {
+    background-color: #6c757d; /* secondary / disabled */
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+.badge.tag-1 { background-color: #4a90e2; } /* blue */
+.badge.tag-2 { background-color: #f39c12; } /* orange */
+.badge.tag-3 { background-color: #e74c3c; } /* red */
+.badge.tag-4 { background-color: #9b59b6; } /* purple */
+.badge.tag-5 { background-color: #16a085; } /* teal */
+
+/* =========================
+   TABLE
+   ========================= */
+.reservations-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(47,49,54,0.8);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.reservations-table th,
+.reservations-table td {
+    padding: 12px 15px;
+    text-align: left;
+    font-size: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.reservations-table th {
+    background: rgba(50,52,58,0.9);
+    font-weight: 600;
+}
+
+.reservations-table tr:hover {
+    background: rgba(101, 210, 200, 0.05);
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media (max-width: 850px) {
+    .catalogue-container {
+        padding: 28px;
+    }
+
+    .filter-bar {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .filter-bar select {
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .reservations-table th, 
+    .reservations-table td {
+        font-size: 13px;
+        padding: 10px;
+    }
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+
+.footer {
+  background: #65d2c8;
+  text-align: center;
+  padding: 30px 0;
+  color: black;
+  font-weight: bold;
+  letter-spacing: 1px;
+  font-family: "Ginto", sans-serif;
+  position: relative;
+  z-index: 2;
+}

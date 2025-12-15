@@ -1,0 +1,194 @@
+/* General Styling */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #EDF6F9;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('../img/background.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  filter: blur(5px);
+  transform: scale(1.05);
+  z-index: -1;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: #83C5BE;
+    color: white;
+}
+
+.nav-left {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.nav-right .nav-btn,
+.profile-icon {
+    background-color: #006D77;
+    border: 1px solid #006D77;
+    padding: 8px 16px;
+    margin-left: 10px;
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+/* Carousel */
+.carousel-container {
+    width: 100%;
+    margin: 40px auto;
+    position: relative;
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.6s ease;
+}
+
+.carousel-item {
+    flex: 0 0 100%;
+    display: flex;
+    padding: 20px;
+    border-radius: 10px;
+    height: 500px;
+    box-sizing: border-box;
+    transition: transform 0.6s ease;
+    justify-content: center;
+}
+
+.carousel-item-container {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 30px;
+    width: 90%;
+    max-width: 90%;
+    background: #A1869E;
+    padding: 30px;
+    border-radius: 10px;
+    align-items: center;
+}
+
+
+.carousel-left {
+    display: grid;
+    grid-template-rows: auto auto;
+    justify-items: center;
+    align-items: center;
+}
+
+.book-cover {
+    width: 200px;
+    height: 300px;
+    border-radius: 8px;
+    margin: 0;
+    padding: 0;
+}
+
+.borrow-count {
+    margin-top: 15px;
+    font-size: 16px;
+    color: #fff;
+}
+
+.carousel-right {
+    display: grid;
+    grid-template-rows: auto auto;
+    align-items: start;
+}
+
+.book-title {
+    margin: 0;
+    font-size: 28px;
+    color: #fff;
+}
+
+.synopsis {
+    margin-top: 15px;
+    font-size: 16px;
+    color: #f0f0f0;
+    max-width: 100%;
+}
+
+.carousel-controls {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.carousel-controls button {
+    background-color: rgba(0, 0, 0, 0.6);
+    border: none;
+    color: white;
+    font-size: 24px;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* Browse Button */
+.browse-section {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.browse-btn {
+    display: inline-block;
+    background-color: #0077cc;
+    color: white;
+    padding: 15px 35px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 20px;
+}
+
+/* Room Booking Section */
+.room-booking {
+    background-color: #0B1D51;
+    padding: 80px;
+    color: white;
+    position: relative;
+}
+
+.room-text h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.reserve-btn {
+    display: inline-block;
+    background-color: rgba(0,0,0,0.6);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #1a1a1a;
+    color: white;
+    margin-top: 40px;
+}

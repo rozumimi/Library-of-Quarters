@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LibApp - Profile Page</title>
+    <link rel="stylesheet" href="css/index.css" />
+    <link rel="stylesheet" href="css/profile.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="nav-left">LibApp</div>
+      <div class="nav-right" id="nav-buttons">
+        <button class="nav-btn" id="logout-btn">Logout</button>
+      </div>
+    </nav>
+
+    <!-- Profile Section -->
+    <section class="profile-section">
+      <h2>User Profile</h2>
+
+      <table class="profile-table">
+        <tr>
+          <th>Name</th>
+          <td class="name"><strong></strong></td>
+        </tr>
+        <tr>
+          <th>Email</th>
+          <td class="email"><strong></strong></td>
+        </tr>
+      </table>
+
+      <button id="edit-btn" class="nav-btn" style="margin-top: 20px;">
+        Edit Profile
+      </button>
+
+      <!-- Hidden Edit Form -->
+      <form id="edit-form" style="display:none; margin-top: 25px;">
+        <input type="text" id="edit-name" placeholder="New Name" required />
+        <br><br>
+        <input type="email" id="edit-email" placeholder="New Email" required />
+        <br><br>
+        <button type="submit" class="nav-btn">Save Changes</button>
+      </form>
+    </section>
+
+    <script src="js/profile.js"></script>
+  </body>
+</html>

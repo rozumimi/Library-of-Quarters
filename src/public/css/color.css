@@ -1,0 +1,56 @@
+:root {
+    --custom-color: #006D77;           /* Primary color */
+    --custom-color-darker: #0B1D51;    /* Darker accent */
+    --custom-color-light: #83C5BE;     /* Light accent */
+    --custom-color-rgb: 0,109,119;     
+    --custom-color-light-rgb: 131,197,190;
+    --custom-text-color: #EDF6F9;  
+    --custom-alt-color: #A1869E;      
+}
+
+body {
+    background-color: var(--custom-color-light); /* Light background */
+}
+
+/* Accordion */
+.accordion {
+    --bs-accordion-btn-focus-border-color: var(--custom-color-light);
+    --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem var(--custom-color-light);
+    --bs-accordion-active-bg: var(--custom-color-light);
+    --bs-accordion-active-color: var(--custom-color-darker);
+}
+
+/* Buttons */
+.btn-primary {
+    --bs-btn-bg: var(--custom-color);
+    --bs-btn-border-color: var(--custom-color);
+    --bs-btn-hover-bg: var(--custom-color-darker);
+    --bs-btn-hover-border-color: var(--custom-color-darker);
+    --bs-btn-active-bg: var(--custom-color-light);
+    --bs-btn-active-border-color: var(--custom-color-light);
+    --bs-btn-disabled-bg: rgba(var(--custom-color-rgb), 0.5);
+    --bs-btn-disabled-border-color: rgba(var(--custom-color-rgb), 0.5);
+}
+
+/* Background utility */
+.bg-primary {
+    --bs-bg-opacity: 1;
+    background-color: rgba(var(--custom-color-rgb), var(--bs-bg-opacity))!important;
+}
+
+/* Form elements */
+.form-check-input:checked {
+    background-color: var(--custom-color);
+    border-color: var(--custom-color);
+}
+
+.form-control:focus,
+.form-check-input:focus {
+    border-color: rgba(var(--custom-color-light-rgb), 0.8);
+    box-shadow: 0 0 0 4px rgba(var(--custom-color-light-rgb), 0.6);
+}
+
+/* Footer */
+footer {
+    color: var(--custom-text-color);
+}
