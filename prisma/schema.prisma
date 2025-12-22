@@ -54,8 +54,14 @@ model Event {
   tagId       Int?
   capacity    Int?       @default(100)
   totalJoins  Int        @default(0)  
+  eventType   String     @default("vote")
+  personId    Int?
 
+  Person     Person?   @relation("EventCreator", fields: [personId], references: [id])
   Tag         Tag?       @relation(fields: [tagId], references: [id], onUpdate: NoAction, map: "fk_event_tag")
+  EventVote   EventVote[]
+  
+  @@unique([name, location])
 }
 
 model Person {
@@ -65,7 +71,9 @@ model Person {
   avatar      String?
   password    String?       @default("")
   Reservation Reservation[]
-  Cart     Cart?
+  Cart        Cart?
+  EventVote   EventVote[]
+  CreatedEvents Event[] @relation("EventCreator")  
 }
 
 model Reservation {
@@ -112,4 +120,16 @@ model cartCategory {
   id       Int        @id(map: "Category_pkey") @default(autoincrement())
   name     String     @unique(map: "Category_name_key") @db.VarChar(50)
   CartItem CartItem[]
+}
+
+model EventVote {
+  id        Int      @id @default(autoincrement())
+  personId  Int
+  eventId   Int
+  createdAt DateTime @default(now())
+
+  Person    Person   @relation(fields: [personId], references: [id])
+  Event     Event    @relation(fields: [eventId], references: [id])
+
+  @@unique([personId, eventId]) 
 }
