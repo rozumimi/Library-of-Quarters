@@ -47,7 +47,7 @@ async function loadEvents() {
         recommendedRes
           .sort((a, b) => (b.recommendationScore || 0) - (a.recommendationScore || 0))
           .forEach(ev => {
-            if (!joinedEventIds.includes(ev.id) && new Date(ev.date) > now) {
+            if (!joinedEventIds.includes(ev.id) && new Date(ev.date) > now && ev.totalJoins >= (ev.capacity)) {
               const card = createEventCard(ev);
               eventList.appendChild(card);
             }
@@ -90,48 +90,50 @@ async function loadEvents() {
       const date = eventDate.toLocaleDateString();
       const time = eventDate.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
-      const alreadyJoined = joinedEventIds.includes(event.id);
 
-      eventCard.innerHTML = `
-        <div class="card h-100 shadow-sm">
-          <div class="card-body d-flex flex-column">
-            <h5 class="card-title">${event.name}</h5>
-            <span class="badge tag-${event.tagId} mb-2">${event.Tag?.name || "General"}</span>
-            <p class="card-text">${event.description || ""}</p>
-            <ul class="list-group list-group-flush mb-3">
-              <li class="list-group-item"><strong>Date:</strong> ${date}</li>
-              <li class="list-group-item"><strong>Time:</strong> ${time}</li>
-              <li class="list-group-item"><strong>Location:</strong> ${event.location}</li>
-            </ul>
-            <button class="btn btn-${alreadyJoined ? "secondary" : "primary"} mt-auto join-btn" 
-              ${alreadyJoined ? "disabled" : ""}>
-              ${alreadyJoined ? "Joined" : "Join"}
-            </button>
-          </div>
+    const alreadyJoined = joinedEventIds.includes(event.id);
+    const isFull = event.totalJoins >= (event.capacity); 
+
+    eventCard.innerHTML = `
+      <div class="card h-100 shadow-sm">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">${event.name}</h5>
+          <span class="badge tag-${event.tagId} mb-2">${event.Tag?.name || "General"}</span>
+          <p class="card-text">${event.description || ""}</p>
+          <ul class="list-group list-group-flush mb-3">
+            <li class="list-group-item"><strong>Date:</strong> ${date}</li>
+            <li class="list-group-item"><strong>Time:</strong> ${time}</li>
+            <li class="list-group-item"><strong>Location:</strong> ${event.location}</li>
+          </ul>
+          <button class="btn btn-${alreadyJoined || isFull ? "secondary" : "primary"} mt-auto join-btn" 
+            ${alreadyJoined || isFull ? "disabled" : ""}>
+            ${alreadyJoined ? "Joined" : isFull ? "Full" : "Join"}
+          </button>
         </div>
-      `;
+      </div>
+    `;
 
-      if (!alreadyJoined) {
-        const joinBtn = eventCard.querySelector(".join-btn");
-        joinBtn.addEventListener("click", async () => {
-          try {
-            const res = await fetch("/cart/", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              credentials: "include",
-              body: JSON.stringify({ categoryId: 2, itemId: event.id })
-            });
-            if (!res.ok) throw new Error("Failed to add event");
-            alert("Event added to cart!");
-            window.location.reload();
-          } catch (err) {
-            console.error(err);
-            alert("Failed to add event to cart.");
-          }
-        });
-      }
+    if (!alreadyJoined && !isFull) {
+      const joinBtn = eventCard.querySelector(".join-btn");
+      joinBtn.addEventListener("click", async () => {
+        try {
+          const res = await fetch("/cart/", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify({ categoryId: 2, itemId: event.id })
+          });
+          if (!res.ok) throw new Error("Failed to add event");
+          alert("Event added to cart!");
+          window.location.reload();
+        } catch (err) {
+          console.error(err);
+          alert("Failed to add event to cart.");
+        }
+      });
+    }
 
-      return eventCard;
+    return eventCard;
     }
 
     // Initial render
