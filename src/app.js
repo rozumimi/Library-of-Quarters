@@ -11,6 +11,7 @@ const eventRouter = require('./routers/event.router');
 const roomRouter = require('./routers/room.router');
 const reservationRouter = require('./routers/reservation.router');
 const authRouter = require('./routers/Auth.router');
+const voteRouter = require('./routers/vote.router');
 
 const app = express();
 
@@ -33,6 +34,7 @@ app.use('/event', eventRouter);
 app.use('/reservation', reservationRouter);
 app.use('/room', roomRouter);
 app.use('/auth', authRouter);
+app.use('/vote', voteRouter);
 
 // disable annoying Chrome DevTools message
 app.get("/.well-known/appspecific/com.chrome.devtools.json", (req, res) => {

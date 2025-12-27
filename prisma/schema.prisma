@@ -56,6 +56,7 @@ model Event {
   totalJoins  Int        @default(0)  
   eventType   String     @default("vote")
   personId    Int?
+  voteCount   Int      @default(0)
 
   Person     Person?   @relation("EventCreator", fields: [personId], references: [id])
   Tag         Tag?       @relation(fields: [tagId], references: [id], onUpdate: NoAction, map: "fk_event_tag")

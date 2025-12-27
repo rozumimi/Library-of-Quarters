@@ -6,7 +6,7 @@ async function loadEvents() {
   try {
     // Fetch all data in parallel
     const [eventsRes, joinedRes, recommendedRes] = await Promise.all([
-      fetch("/event").then(r => r.json()),
+      fetch("/event/join").then(r => r.json()),
       fetch("/cart/2", { credentials: "include" }).then(r => r.json()),
       fetch("/event/recommend").then(r => r.json())
     ]);
@@ -38,6 +38,7 @@ async function loadEvents() {
       eventList.innerHTML = "";
 
       // --- Recommended Events ---
+      const now = new Date();
       if (recommendedRes && recommendedRes.length > 0) {
         const recHeader = document.createElement("h3");
         recHeader.textContent = "Recommended Events";
@@ -46,7 +47,7 @@ async function loadEvents() {
         recommendedRes
           .sort((a, b) => (b.recommendationScore || 0) - (a.recommendationScore || 0))
           .forEach(ev => {
-            if (!joinedEventIds.includes(ev.id)) {
+            if (!joinedEventIds.includes(ev.id) && new Date(ev.date) > now) {
               const card = createEventCard(ev);
               eventList.appendChild(card);
             }
@@ -55,7 +56,11 @@ async function loadEvents() {
 
       // --- Regular Events grouped by month ---
       const filteredEvents = eventsRes
-        .filter(ev => (filteredTag === "all" || ev.tagId == filteredTag) && !joinedEventIds.includes(ev.id));
+        .filter(ev => 
+          (filteredTag === "all" || ev.tagId == filteredTag) && // tag filter 
+          !joinedEventIds.includes(ev.id) && // exclude joined 
+          new Date(ev.date) > now // only upcoming events
+        );
 
       const eventsByMonth = filteredEvents.reduce((acc, ev) => {
         const month = new Date(ev.date).toLocaleString('default', { month: 'long', year: 'numeric' });

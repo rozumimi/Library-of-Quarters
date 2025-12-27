@@ -3,10 +3,20 @@ const controller = require('../models/event.model');
 const { authenticateToken } = require('../middleware/jwtMiddleware');
 const router = express.Router();
 
-// Get all events
-router.get('/', async (req, res, next) => {
+// Get all events to vote
+router.get('/vote', async (req, res, next) => {
   try {
-    const events = await controller.getEvents();
+    const events = await controller.getVoteEvents();
+    res.status(200).json(events);
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Get all events to join
+router.get('/join', async (req, res, next) => {
+  try {
+    const events = await controller.getJoinEvents();
     res.status(200).json(events);
   } catch (err) {
     next(err);

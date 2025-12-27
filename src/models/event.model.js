@@ -10,15 +10,34 @@ function getEventState(e) {
   return "OPEN";
 }
 
-// Get all events 
-module.exports.getEvents = async function getEvents() {
+// Get all events to vote
+module.exports.getVoteEvents = async function () {
   const events = await prisma.event.findMany({
-    include: { Tag: true }, 
-    orderBy: { date: 'asc' }
+    where: { eventType: "vote" },
+    include: { Tag: true },
+    orderBy: { date: "asc" }
   });
 
-  return events.map(e => ({ ...e, state: getEventState(e) }));
+  return events.map(e => ({
+    ...e,
+    state: getEventState(e)
+  }));
 };
+
+// Get all events to join
+module.exports.getJoinEvents = async function () {
+  const events = await prisma.event.findMany({
+    where: { eventType: "join" },
+    include: { Tag: true },
+    orderBy: { date: "asc" }
+  });
+
+  return events.map(e => ({
+    ...e,
+    state: getEventState(e)
+  }));
+};
+
 
 // Recommendation
 module.exports.getRecommendationsForMember = async function (personId, topN = 3) {
